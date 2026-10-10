@@ -49,7 +49,7 @@ class RegisteredDataset:
 
 PIMA = RegisteredDataset(
     dataset_id="pima",
-    relative_path="data/diabetes.csv",
+    relative_path="datasets/pima.csv",
     file_format="csv",
     file_sha256="b78029447fae2743b3218bb2b76ef0d04afe8d7e55ce2faf4d1ec82d8f8ae8ac",
     target_name="Outcome",
@@ -64,7 +64,7 @@ PIMA = RegisteredDataset(
 )
 DEBRECEN = RegisteredDataset(
     dataset_id="retinopathy",
-    relative_path="data/raw/diabetic_retinopathy_debrecen/messidor_features.arff",
+    relative_path="datasets/debrecen.arff",
     file_format="arff",
     file_sha256="b83485dd519127ac1ba06a95da5f1d12d4bde2a362eb32d7d353bdcabfa08a93",
     target_name="Class",

@@ -1,4 +1,5 @@
 from __future__ import annotations
+from fedsift.paths import RESOURCE_ROOT
 from fedsift.artifact_contract import identity as _identity
 import copy
 import inspect
@@ -23,7 +24,7 @@ from fedsift.preprocessing import (
 )
 from tests.test_candidate_hpo_plan import SMALL_CANDIDATE_COUNT, cached_plan, hpo_rows_fixture
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = RESOURCE_ROOT
 PIMA_PREDICTORS = (
     "Pregnancies",
     "Glucose",
@@ -344,14 +345,14 @@ class RealDataPreprocessingTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.pima_rows = load_csv_rows(
-            ROOT / "data" / "diabetes.csv",
+            ROOT / "datasets" / "pima.csv",
             dataset="pima",
             target="Outcome",
             predictors=PIMA_PREDICTORS,
         )
         cls.pima_manifest = build_group_manifest(cls.pima_rows)
         cls.retino_rows = load_arff_rows(
-            ROOT / "data" / "raw" / "diabetic_retinopathy_debrecen" / "messidor_features.arff",
+            ROOT / "datasets" / "debrecen.arff",
             dataset="retinopathy",
             target="Class",
             predictors=DEBRECEN_PREDICTORS,

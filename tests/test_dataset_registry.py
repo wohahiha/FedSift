@@ -1,4 +1,5 @@
 from __future__ import annotations
+from fedsift.paths import RESOURCE_ROOT
 import unittest
 from pathlib import Path
 from fedsift.dataset_registry import (
@@ -9,7 +10,7 @@ from fedsift.dataset_registry import (
     registered_dataset,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = RESOURCE_ROOT
 
 
 class DatasetRegistryTests(unittest.TestCase):

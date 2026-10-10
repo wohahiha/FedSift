@@ -1,4 +1,5 @@
 from __future__ import annotations
+from fedsift.paths import RESOURCE_ROOT
 from fedsift.artifact_contract import identity as _identity
 import copy
 import unittest
@@ -20,7 +21,7 @@ from fedsift.study_factory import (
     validate_study_proposal,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = RESOURCE_ROOT
 STUDY_ID = _identity("real_data_factory_test")
 PROTOCOL_SHA256 = "a" * 64
 IMPLEMENTATION_SHA256 = "b" * 64

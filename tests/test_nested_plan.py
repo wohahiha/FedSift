@@ -1,4 +1,5 @@
 from __future__ import annotations
+from fedsift.paths import RESOURCE_ROOT
 from fedsift.artifact_contract import identity as _identity
 import copy
 import hashlib
@@ -18,7 +19,7 @@ from fedsift.nested_plan import (
 )
 from fedsift.client_partition import client_partition_policy_fingerprint
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = RESOURCE_ROOT
 DEBRECEN_PREDICTORS = tuple((str(index) for index in range(19)))
 
 
@@ -42,7 +43,7 @@ class RealDebrecenNestedPlanTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.manifest = build_group_manifest(
             load_arff_rows(
-                ROOT / "data" / "raw" / "diabetic_retinopathy_debrecen" / "messidor_features.arff",
+                ROOT / "datasets" / "debrecen.arff",
                 dataset="retinopathy",
                 target="Class",
                 predictors=DEBRECEN_PREDICTORS,

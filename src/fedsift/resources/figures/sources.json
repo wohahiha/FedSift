@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "path": "code\\visualization\\data\\attack_comparison.csv",
+      "sha256": "e0167aea2f51ff85fc661ea4c81edef8258adb0a9ad9dd92e4b7b05b71c6f5eb"
+    },
+    {
+      "path": "code\\visualization\\data\\mechanism_budget_values.csv",
+      "sha256": "3c902d0c884702127b477a2767cea1535219c0205a578dca11208e3498bff520"
+    }
+  ],
+  "original_sources": [
+    "outputs\\中文稿注释必要性修订_20261010\\源数据\\数据图数值来源.csv",
+    "outputs\\中文稿注释必要性修订_20261010\\修订图形\\图8数值来源.csv"
+  ]
+}

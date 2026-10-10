@@ -1,0 +1,85 @@
+{
+  "study": "online_step_selection",
+  "datasets": [
+    "pima"
+  ],
+  "candidate_count": 48,
+  "formal_seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "outer_repeat": 0,
+  "outer_folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "inner_folds": [
+    0,
+    1,
+    2
+  ],
+  "hpo_seeds": [
+    101,
+    211,
+    307
+  ],
+  "budgets": [
+    8,
+    4,
+    12
+  ],
+  "initialization_seed": 20260901,
+  "clients": 5,
+  "rounds": 50,
+  "sample_rate": 1.0,
+  "clip_norm": 1.0,
+  "delta": 1E-05,
+  "epsilon_error": 0.01,
+  "delta_error": 1E-08,
+  "step_candidates": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "target_sensitivity": 0.85,
+  "probability_bound": 1E-07,
+  "seed_bootstrap_repetitions": 10000,
+  "sign_flip_repetitions": 100000,
+  "group_bootstrap_repetitions": 2000,
+  "seed_bootstrap_seed": 2026092201,
+  "sign_flip_seed": 2026092202,
+  "group_bootstrap_seed": 2026092203
+}

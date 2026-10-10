@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fedsift"
+version = "1.0.0"
+description = "Private federated learning with public-data update control for diabetes risk screening"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+  "numpy==2.2.6", "scipy==1.15.2", "scikit-learn==1.7.2",
+  "torch==2.5.1", "opacus==1.5.4", "pandas==2.3.3",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib==3.10.7", "pillow==12.3.0"]
+
+[project.scripts]
+fedsift = "fedsift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["fedsift*"]
+
+[tool.setuptools.package-data]
+fedsift = ["resources/**/*.json", "resources/**/*.csv", "resources/**/*.arff"]

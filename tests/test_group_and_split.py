@@ -1,4 +1,5 @@
 from __future__ import annotations
+from fedsift.paths import RESOURCE_ROOT
 from fedsift.artifact_contract import identity as _identity
 import copy
 import unittest
@@ -19,7 +20,7 @@ from fedsift.group_manifest import (
     load_csv_rows,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = RESOURCE_ROOT
 PIMA_PREDICTORS = (
     "Pregnancies",
     "Glucose",
@@ -50,13 +51,13 @@ class GroupManifestTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.pima_rows = load_csv_rows(
-            ROOT / "data" / "diabetes.csv",
+            ROOT / "datasets" / "pima.csv",
             dataset="pima",
             target="Outcome",
             predictors=PIMA_PREDICTORS,
         )
         cls.retino_rows = load_arff_rows(
-            ROOT / "data" / "raw" / "diabetic_retinopathy_debrecen" / "messidor_features.arff",
+            ROOT / "datasets" / "debrecen.arff",
             dataset="retinopathy",
             target="Class",
             predictors=RETINOPATHY_PREDICTORS,
@@ -241,7 +242,7 @@ class BalancedPartitionTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.pima = build_group_manifest(
             load_csv_rows(
-                ROOT / "data" / "diabetes.csv",
+                ROOT / "datasets" / "pima.csv",
                 dataset="pima",
                 target="Outcome",
                 predictors=PIMA_PREDICTORS,
@@ -249,7 +250,7 @@ class BalancedPartitionTests(unittest.TestCase):
         )
         cls.retino = build_group_manifest(
             load_arff_rows(
-                ROOT / "data" / "raw" / "diabetic_retinopathy_debrecen" / "messidor_features.arff",
+                ROOT / "datasets" / "debrecen.arff",
                 dataset="retinopathy",
                 target="Class",
                 predictors=RETINOPATHY_PREDICTORS,

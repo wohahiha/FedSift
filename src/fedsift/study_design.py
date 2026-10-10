@@ -1,10 +1,10 @@
 """The experiment matrix used by the manuscript and active command line."""
 import json
-from pathlib import Path
+from .paths import RESOURCE_ROOT
 
 
 def load_study_design():
-    return json.loads((Path(__file__).resolve().parents[2] / "config/study.json").read_text(encoding="utf-8"))
+    return json.loads((RESOURCE_ROOT / "configs/study.json").read_text(encoding="utf-8"))
 
 
 def validate_candidate_pairing(candidate_space, design=None):
