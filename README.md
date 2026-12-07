@@ -132,7 +132,10 @@ FEDSIFT_REAL_DATA_TESTS=1 python -m pytest -m real_data    # tests that read the
 ```
 
 The tests run from the packaged files and from synthetic records with recorded expected values, including a
-known-answer test of the random streams. The 2025 BRFSS tests run on a synthetic SAS transport file built from the 2025 codebook.
+known-answer test of the random streams. The recorded values are SHA-256 digests of arrays computed on Windows x86-64,
+the platform of the published results, and the test workflow runs there; numpy's `log`, `sin` and `cos` can round the
+last bit differently on other operating systems, which changes these digests. The 2025 BRFSS tests run on a synthetic
+SAS transport file built from the 2025 codebook.
 
 ## Repository layout
 
