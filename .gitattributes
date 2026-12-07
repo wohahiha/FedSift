@@ -1,6 +1,8 @@
-# Source and experiment manifests bind the exact file bytes.
-* -text whitespace=blank-at-eol,space-before-tab,cr-at-eol
-artifacts/runtime/runtime.part* filter=lfs diff=lfs merge=lfs -text
-artifacts/reference/benchmark/*.zip filter=lfs diff=lfs merge=lfs -text
-artifacts/reference/benchmark/selection/*/closed_evidence/attempt_receipts.json filter=lfs diff=lfs merge=lfs -text
-artifacts/** linguist-generated=true
+# Every file is stored and checked out byte for byte: the packaged data and schedule files are SHA-256 checked, and
+# the dataset files' hashes enter the client partitions.
+* -text
+*.csv binary
+*.arff binary
+*.gz binary
+*.zip binary
+src/fedsift/resources/** -text

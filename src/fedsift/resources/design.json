@@ -1,0 +1,564 @@
+{
+ "datasets": {
+  "clinical": {
+   "delta_m": {
+    "per_budget": null,
+    "value": 0.00092
+   },
+   "half_delta_m": 0.00046,
+   "margins_retained": null,
+   "n": {
+    "value": 40
+   },
+   "nc_classes": {
+    "12": [],
+    "4": [],
+    "8": []
+   },
+   "power_labels": {
+    "cells": {
+     "12": {
+      "dp-fedadam": {
+       "block_sd": 0.0004923106164200968,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999999999999
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0004886649927867205,
+       "label": "",
+       "pair": "dp-fedavg-dp-fedadam",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0004923106164200968,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999999999999
+      },
+      "uniform-sift": {
+       "block_sd": 0.0004923106164200968,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999999999999
+      }
+     },
+     "4": {
+      "dp-fedadam": {
+       "block_sd": 0.0005398923998273282,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999999998542
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0005707580359454247,
+       "label": "",
+       "pair": "dp-fedavg-dp-fedadam",
+       "power": 0.9999999999927074
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0005398923998273282,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999999998542
+      },
+      "uniform-sift": {
+       "block_sd": 0.0005398923998273282,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999999998542
+      }
+     },
+     "8": {
+      "dp-fedadam": {
+       "block_sd": 0.0006159624565247162,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999992765407
+      },
+      "dp-fedavg": {
+       "block_sd": 0.000979830937494646,
+       "label": "",
+       "pair": "dp-fedavg-dp-fedadam",
+       "power": 0.9970324994748504
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0006159624565247162,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999992765407
+      },
+      "uniform-sift": {
+       "block_sd": 0.0006159624565247162,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999992765407
+      }
+     }
+    },
+    "family_size": 24,
+    "n": 40,
+    "target": 0.8
+   },
+   "scenario_n": {
+    "value": 10
+   },
+   "selection_error": {
+    "applies": true,
+    "computable": false,
+    "reason": "the outer-test loss is recorded for the selected candidate of each fold",
+    "wording": "conditional on the realized configuration selections"
+   }
+  },
+  "debrecen": {
+   "delta_m": {
+    "per_budget": {
+     "12": 0.02028764486025696,
+     "4": 0.0233478970344058,
+     "8": 0.02187157686498807
+    },
+    "value": 0.021835706253216944
+   },
+   "half_delta_m": 0.010917853126608472,
+   "margins_retained": {
+    "12": {
+     "dp-fedadam": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedavg": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedyogi": {
+      "auroc": false,
+      "recall": false
+     },
+     "uniform-sift": {
+      "auroc": false,
+      "recall": false
+     }
+    },
+    "4": {
+     "dp-fedadam": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedavg": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedyogi": {
+      "auroc": false,
+      "recall": false
+     },
+     "uniform-sift": {
+      "auroc": false,
+      "recall": false
+     }
+    },
+    "8": {
+     "dp-fedadam": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedavg": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedyogi": {
+      "auroc": false,
+      "recall": false
+     },
+     "uniform-sift": {
+      "auroc": false,
+      "recall": false
+     }
+    }
+   },
+   "n": {
+    "value": 15
+   },
+   "nc_classes": {
+    "12": [],
+    "4": [],
+    "8": []
+   },
+   "power_labels": {
+    "cells": {
+     "12": {
+      "dp-fedadam": {
+       "block_sd": 0.0022021639438917387,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0022021639438917387,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0022021639438917387,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "uniform-sift": {
+       "block_sd": 0.0022021639438917387,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      }
+     },
+     "4": {
+      "dp-fedadam": {
+       "block_sd": 0.0014150734662986642,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0014150734662986642,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0014150734662986642,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "uniform-sift": {
+       "block_sd": 0.0014150734662986642,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      }
+     },
+     "8": {
+      "dp-fedadam": {
+       "block_sd": 0.002123573256962116,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedavg": {
+       "block_sd": 0.002123573256962116,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.002123573256962116,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "uniform-sift": {
+       "block_sd": 0.002123573256962116,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      }
+     }
+    },
+    "family_size": 12,
+    "n": 15,
+    "target": 0.8
+   },
+   "scenario_n": {
+    "value": 20
+   },
+   "selection_error": {
+    "applies": false,
+    "computable": false,
+    "reason": "selection is repeated in every block on Pima and Debrecen",
+    "wording": null
+   }
+  },
+  "pima": {
+   "delta_m": {
+    "per_budget": {
+     "12": 0.002125576858039301,
+     "4": 0.0037373883624569823,
+     "8": 0.0025644735389997804
+    },
+    "value": 0.0028091462531653548
+   },
+   "half_delta_m": 0.0014045731265826774,
+   "margins_retained": {
+    "12": {
+     "dp-fedadam": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedavg": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedyogi": {
+      "auroc": false,
+      "recall": false
+     },
+     "uniform-sift": {
+      "auroc": false,
+      "recall": false
+     }
+    },
+    "4": {
+     "dp-fedadam": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedavg": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedyogi": {
+      "auroc": false,
+      "recall": false
+     },
+     "uniform-sift": {
+      "auroc": false,
+      "recall": false
+     }
+    },
+    "8": {
+     "dp-fedadam": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedavg": {
+      "auroc": false,
+      "recall": false
+     },
+     "dp-fedyogi": {
+      "auroc": false,
+      "recall": false
+     },
+     "uniform-sift": {
+      "auroc": false,
+      "recall": false
+     }
+    }
+   },
+   "n": {
+    "value": 90
+   },
+   "nc_classes": {
+    "12": [],
+    "4": [],
+    "8": []
+   },
+   "power_labels": {
+    "cells": {
+     "12": {
+      "dp-fedadam": {
+       "block_sd": 0.0030580272982011613,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999981964217
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0030580272982011613,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999981964217
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0030580272982011613,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999981964217
+      },
+      "uniform-sift": {
+       "block_sd": 0.0030580272982011613,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999981964217
+      }
+     },
+     "4": {
+      "dp-fedadam": {
+       "block_sd": 0.0051197818507537525,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9931317167261995
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0051197818507537525,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9931317167261995
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0051197818507537525,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9931317167261995
+      },
+      "uniform-sift": {
+       "block_sd": 0.0051197818507537525,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9931317167261995
+      }
+     },
+     "8": {
+      "dp-fedadam": {
+       "block_sd": 0.0030741775871953704,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999976355797
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0030741775871953704,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999976355797
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0030741775871953704,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999976355797
+      },
+      "uniform-sift": {
+       "block_sd": 0.0030741775871953704,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 0.9999999976355797
+      }
+     }
+    },
+    "family_size": 12,
+    "n": 90,
+    "target": 0.8
+   },
+   "scenario_n": {
+    "value": 20
+   },
+   "selection_error": {
+    "applies": false,
+    "computable": false,
+    "reason": "selection is repeated in every block on Pima and Debrecen",
+    "wording": null
+   }
+  },
+  "survey": {
+   "delta_m": {
+    "per_budget": null,
+    "value": 0.001288
+   },
+   "half_delta_m": 0.000644,
+   "margins_retained": null,
+   "n": {
+    "value": 20
+   },
+   "nc_classes": {
+    "12": [],
+    "4": [],
+    "8": []
+   },
+   "power_labels": {
+    "cells": {
+     "12": {
+      "dp-fedadam": {
+       "block_sd": 0.0002296925201817165,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0002296925201817165,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0002296925201817165,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "uniform-sift": {
+       "block_sd": 0.0002296925201817165,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      }
+     },
+     "4": {
+      "dp-fedadam": {
+       "block_sd": 0.00019982349457980388,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedavg": {
+       "block_sd": 0.00019982349457980388,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.00019982349457980388,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "uniform-sift": {
+       "block_sd": 0.00019982349457980388,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      }
+     },
+     "8": {
+      "dp-fedadam": {
+       "block_sd": 0.0001402655955363188,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedavg": {
+       "block_sd": 0.0001402655955363188,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "dp-fedyogi": {
+       "block_sd": 0.0001402655955363188,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      },
+      "uniform-sift": {
+       "block_sd": 0.0001402655955363188,
+       "label": "",
+       "pair": "dp-fedadam-dp-fedyogi",
+       "power": 1.0
+      }
+     }
+    },
+    "family_size": 24,
+    "n": 20,
+    "target": 0.8
+   },
+   "scenario_n": {
+    "value": 5
+   },
+   "selection_error": {
+    "applies": true,
+    "computable": false,
+    "reason": "the outer-test loss is recorded for the selected candidate of each fold",
+    "wording": "conditional on the realized configuration selections"
+   }
+  }
+ },
+ "description": "block counts per dataset (n: the main comparison; scenario_n: the consent scenarios), the practical-effect margin delta_m and its half, the retained secondary margin checks, the near-ceiling comparator classes and the planned power per comparison cell",
+ "schema": "fedsift-evaluation-design"
+}

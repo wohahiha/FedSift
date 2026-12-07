@@ -4,26 +4,50 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fedsift"
-version = "1.0.0"
-description = "Private federated learning with public-data update control for diabetes risk screening"
+version = "2026.12"
+description = "FedSift: privacy-preserving federated learning for diabetes risk screening"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 license = "MIT"
 license-files = ["LICENSE"]
+authors = [{ name = "WOHAHIHA" }]
+keywords = ["federated learning", "differential privacy", "diabetes", "risk screening"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
 dependencies = [
-  "numpy==2.2.6", "scipy==1.15.2", "scikit-learn==1.7.2",
-  "torch==2.5.1", "opacus==1.5.4", "pandas==2.3.3",
+    "numpy==2.2.6",
+    "scipy==1.15.2",
+    "cryptography==46.0.3",
 ]
 
 [project.optional-dependencies]
-figures = ["matplotlib==3.10.7", "pillow==12.3.0"]
+test = ["pytest>=8.0"]
 
 [project.scripts]
 fedsift = "fedsift.cli:main"
 
+[project.urls]
+Repository = "https://github.com/wohahiha/FedSift"
+
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["fedsift*"]
+include = ["fedsift*", "uniformsift*"]
 
 [tool.setuptools.package-data]
-fedsift = ["resources/**/*.json", "resources/**/*.csv", "resources/**/*.arff"]
+fedsift = ["resources/**/*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src", "tests", "scripts"]
+addopts = ["-m", "not slow", "-p", "no:cacheprovider"]
+markers = [
+    "slow: takes longer than about a minute; run with `python -m pytest -m slow`",
+    "real_data: reads the records of the packaged datasets; runs when FEDSIFT_REAL_DATA_TESTS=1",
+]

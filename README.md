@@ -1,113 +1,161 @@
 # FedSift
 
-**Differentially private federated learning for diabetes and diabetic retinopathy classification.**
-
-FedSift trains a shared model across clients and uses public data to select server updates. Local training clips each record's gradient and adds Gaussian noise. The server combines client updates, maintains adaptive optimizer statistics, and compares candidate step sizes on the public control set. The implementation includes privacy accounting, public-data preprocessing and initialization, and experiments on curvature-based update transformations.
-
-The repository provides the algorithms, experiment configurations, two benchmark datasets, saved model results, figure inputs, and regression tests. A Python package and the `fedsift` command connect training, evaluation, and result reproduction.
-
-## Installation
-
-Use Python 3.10 or later. The recorded numerical experiments use Linux; Windows users can run them through WSL 2.
-
-```bash
-git clone https://github.com/wohahiha/FedSift.git
-cd FedSift
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e .
-```
-
-The installation pins NumPy, SciPy, scikit-learn, PyTorch, Opacus, and pandas in [pyproject.toml](pyproject.toml). The CPU command follows the [PyTorch 2.5.1 installation guide](https://pytorch.org/get-started/previous-versions/#v251). On Windows, activate the environment with `.venv\Scripts\Activate.ps1`.
-
-## Quick start
-
-```bash
-fedsift check-data
-fedsift verify-source
-fedsift demo --rounds 3 --seed 17 --output results/demo.json
-```
-
-`check-data` verifies dataset checksums, record counts, labels, and feature order. `verify-source` checks the installed source and resources against their SHA-256 manifest. The demo trains a small synthetic classification problem and saves its model and evaluation results. `python -m fedsift` offers the same interface.
+FedSift is a federated learning method for diabetes risk screening with record-level differential privacy. Five
+clients train a shared model on their private records under record-wise gradient clipping and Gaussian noise. The
+server uses the public records (20% of the record groups, drawn once per dataset and split in half into the control
+set V_ctrl and the selection set V_sel), whose owners consented to their use, to train the initial model, to
+transform the update direction with public curvature, to screen the length of each server step by its loss on these
+records, and to choose the delivered model. This repository holds the code of the paper *FedSift: Privacy-Preserving
+Federated Learning for Diabetes Risk Screening*: the method, the four datasets, the comparison methods, the attack
+evaluation and the statistical analysis, together with every input file the evaluation reads.
 
 ## Method
 
-1. Fit preprocessing parameters using the public data assigned to the experiment, and initialize the shared model under the selected public-data configuration.
-2. Train each client model with record-level gradient clipping, Gaussian noise, and the specified privacy schedule.
-3. Aggregate client updates and calculate the adaptive server direction. The configured curvature transformation uses public data to adjust that direction.
-4. Evaluate candidate server steps on the public control set and apply the selected update. Save the model, accounting result, and evaluation records for the corresponding experiment.
+Each training run has 50 rounds. In every round each client makes one full-batch update and the server combines the
+updates by sample count.
 
-The implementation separates data roles for parameter selection, public control, threshold selection, and outer evaluation. Comparisons include FedAvg, DP-FedAvg, DP-FedAdam, DP-FedYogi, and the registered FedSift mechanisms. Method configurations and random streams identify each saved comparison.
+- **Record clipping and output-weight gradient scaling** (paper Section 4.2, Eqs. 1-2). Each record gradient is
+  clipped to norm C, and Gaussian noise with standard deviation σC is added to the clipped sum. On the network tasks,
+  the clients' sums are combined by secure aggregation in fixed-point arithmetic. Two of the four Survey search
+  settings use output-weight gradient scaling: each record gradient is divided blockwise by scales computed from the
+  current output weights, so that its norm is at most one, and the server multiplies each block of the noisy sum by its
+  scale.
+- **Noise schedule and privacy accounting** (Section 4.2, Eqs. 6 and 7). The noise multiplier is calibrated to the
+  whole run at ε ∈ {4, 8, 12} with δ = 10⁻⁵: with PRV accounting for logistic regression on Pima and Debrecen, and with
+  zCDP accounting for the networks on Clinical and Survey. On Clinical and Survey the hyperparameter search is charged
+  to the budget: it receives half of the zCDP parameter allowed for ε = 4, and the training run receives the rest.
+- **Public initialization** (Eq. 3). The server fits the initial model on the public records with an L2 penalty on
+  every weight except the output intercept.
+- **FedAdam moments with the short-memory direction** (Eqs. 8-11). The server keeps FedAdam's first and second
+  moments and a short-memory average of the increments (decay 0.5). The update takes its direction from the
+  short-memory average and its length from the FedAdam step.
+- **Curvature transformation** (Eqs. 12-13). The Hessian of the logistic loss on the public records (the Gauss-Newton
+  matrix for the network) gives a matrix M with condition number at most 10, rebuilt every five rounds, that changes
+  the update direction and keeps its length. Clinical, with 4,417 parameters, uses the diagonal of the matrix; Survey, Pima
+  and Debrecen use its eigendecomposition.
+- **Loss-difference screening** (Section 4.4, Eqs. 17-19). Every second round, the server compares the step lengths
+  α ∈ {0, 0.25, 0.5, 0.75, 1} by their record-wise losses on the control set. It accepts the lengths whose mean
+  improvement over the full step is positive and larger than 0.5 standard errors, takes the accepted length with the
+  lowest mean loss, and keeps the full step when none is accepted.
+- **Output selection** (Eq. 22). After the last round, the server delivers the final model or its running average
+  (decay 0.9), whichever has the lower log loss on the control set.
+- **Threshold selection** (Section 4.5). Among the predicted probabilities on the selection set that reach a recall
+  of 0.85, the classification threshold is the one with the highest specificity; when none reaches it, the one with
+  the highest recall.
+
+[docs/method.md](docs/method.md) maps every step to the module and function that implements it.
 
 ## Datasets
 
-| Dataset | Classification task | Records | Predictors | Packaged input |
-| --- | --- | ---: | ---: | --- |
-| Pima Indians Diabetes | Diabetes | 768 | 8 | [pima.csv](src/fedsift/resources/datasets/pima.csv) |
-| Diabetic Retinopathy Debrecen | Retinopathy signs from extracted image features | 1,151 | 19 | [debrecen.arff](src/fedsift/resources/datasets/debrecen.arff) |
+| Task | Source | Records | Predictors | Model |
+|---|---|---:|---:|---|
+| Pima | OpenML dataset 37 (Pima Indians Diabetes Database) | 768 | 8 | logistic regression, 9 parameters |
+| Debrecen | UCI dataset 329 (Diabetic Retinopathy Debrecen) | 1,151 | 19 | logistic regression, 20 parameters |
+| Clinical | UCI dataset 296 (Diabetes 130-US Hospitals, 1999-2008): 30-day readmission, one encounter per patient | 69,980 | 274 | network with one hidden layer of 16 tanh units, 4,417 parameters |
+| Survey | UCI dataset 891 (CDC Diabetes Health Indicators, BRFSS 2015) | 253,680 | 21 | network with one hidden layer of 16 tanh units, 369 parameters |
+| External check | 2025 BRFSS (CDC), scored with the Survey models | 201,093 | 21 | the Survey models, applied as trained |
 
-The [dataset guide](docs/datasets.md) describes the sources, target encoding, file identities, and attribution. Dataset files and their registry are included in the installed package.
+The package ships the six input files of the four tasks byte for byte, and every reader checks the SHA-256 of its
+file before it parses it. The 2025 BRFSS file comes from the CDC's
+[2025 BRFSS page](https://www.cdc.gov/brfss/annual_data/annual_2025.html) (`LLCP2025XPT.zip`).
+[docs/data.md](docs/data.md) lists every file, its hash and how the public records are drawn;
+[NOTICE.md](NOTICE.md) gives each dataset's source and licence.
 
-## Experiments and saved results
+## Compared methods
 
-| Experiment package | Research question |
-| --- | --- |
-| `fedsift.experiments.mechanism_study` | How do parameter scales, second-moment correction, clipping, and regularization affect training? |
-| `fedsift.experiments.mechanism_validation` | How do the selected mechanisms affect subgroups, stability, and computation cost? |
-| `fedsift.experiments.public_information_study` | How do public initialization, step search, curvature transformations, and their combinations affect prediction? |
-| `fedsift.experiments.model_validation` | How do the final models perform in prediction, membership inference, attribute reconstruction, and client attack evaluations? |
+The evaluation runs these arms. Each comparison method keeps its published definition and its own parameter search;
+Uniform Sift screens its server step on V_ctrl without noise on all four tasks, as in paper Section 5.1.
 
-The final model records use three repetitions of five-fold outer evaluation. Private-model comparisons use ten noise streams per fold. Saved records contain data memberships, preprocessing parameters, selected configurations, accounting inputs, and prediction outputs. The [experiment guide](docs/experiments.md) describes the modules, and the [artifact guide](docs/artifacts.md) locates the result bundles and recorded runtime.
+| Arm | Paper label |
+|---|---|
+| `fedsift` | FedSift |
+| `dp-fedavg`, `dp-fedadam`, `dp-fedyogi` | DP-FedAvg, DP-FedAdam, DP-FedYogi |
+| `uniform-sift` | Uniform Sift |
+| `fedavg` | FedAvg (non-private reference) |
+| `fedsift-no-public-init` | Without public initialization |
+| `fedsift-no-short-memory` | Without the short-memory direction |
+| `fedsift-no-curvature` | Without curvature transformation |
+| `fedsift-no-screening` | Without screening |
+| `fedsift-no-output-selection` | Without output selection |
+| `fedsift-no-gradient-scaling` | Without output-weight gradient scaling (Survey) |
+| `fedsift-no-init-no-curvature` | Without initialization and curvature (Pima, Debrecen) |
+| `full-step-control` | Full-step control |
+| `min-public-loss-control` | Minimum-public-loss selection |
+| `full-step-curvature` | Full-step control with curvature transformation (Pima, Debrecen) |
 
-## Reproduce the final model results
+## Installation
 
-```bash
-fedsift replay-models \
-  --records artifacts/reference/final_models.json.gz \
-  --protocol artifacts/reference/protocol.json \
-  --output results/final_models
+```
+git clone https://github.com/wohahiha/FedSift.git
+cd FedSift
+python -m pip install -e ".[test]"
 ```
 
-This command rebuilds 30 outer-fold inputs from the packaged raw datasets, evaluates 630 saved model states, and recalculates binary metrics for 1,830 saved outputs. It checks the input checksums and compares calculated values with the references at an absolute tolerance of `1e-12`. Each report identifies the recalculated fields.
+The package needs Python 3.13 or newer and installs numpy 2.2.6, scipy 1.15.2 and cryptography 46.0.3. The published
+results were computed with Python 3.13, numpy 2.2.6, scipy 1.15.2 and one BLAS thread per process; the `fedsift`
+command sets the thread variables (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`,
+`NUMEXPR_NUM_THREADS`) to 1 for every command it runs.
 
-Add `--retrain` to execute the registered training calculations and compare their outputs. Training replay uses the recorded numerical environment and thread settings. The [usage guide](docs/usage.md) explains the commands; the [reproducibility guide](docs/reproducibility.md) records the completed numerical checks and the measured training comparison.
+## Quick start
 
-## Figures
-
-```bash
-python -m pip install -e ".[figures]"
-fedsift figures --output results/figures
+```
+fedsift check-data              # every packaged file against its recorded SHA-256
+fedsift tags --dataset pima     # the run tags of the Pima evaluation campaigns
+python -m pytest                # the test suite on packaged and synthetic data
 ```
 
-The plotting code uses saved result values and produces PNG, SVG, and PDF files. The eight figures cover algorithm workflows, mechanism comparisons, privacy attacks, and client attacks. Chinese labels use Microsoft YaHei and DejaVu Sans; the [usage guide](docs/usage.md#figures) describes the drawing environment. A generation record stores plotting dependency versions and output checksums.
+## Reproducing the paper
 
-## Validation
+The evaluation is a set of campaigns, one per dataset, experiment and budget, each named by a run tag. Every campaign
+goes through the same three commands, and two analysis commands turn the finished campaigns into the paper's tables:
 
-```bash
-python scripts/run_tests.py --jobs 2 --profile core
-python scripts/run_tests.py --jobs 2 --profile all
-python scripts/verify_artifacts.py
+```
+fedsift plan    --root runs --run-tag TAG
+fedsift run     --root runs --run-tag TAG --fit fedsift.fits:fit --calibration fedsift.fits:calibration --workers 8
+fedsift collect --root runs --run-tag TAG
+fedsift extract --campaign runs/TAG ... --out-rows rows.csv --dataset-dir datasets
+fedsift analyze --rows rows.csv --dataset-dir datasets --out analysis
 ```
 
-The core profile covers numerical updates, clipping and noise, control decisions, datasets, preprocessing, metrics, and mechanism kernels. Each test module runs in a separate process with one numerical thread. The full profile also covers experiment planning, accounting, and complete training contracts. Artifact verification checks the included files against [artifacts/manifest.json](artifacts/manifest.json).
+On Clinical and Survey, the server learning rate of each method is first calibrated on its grid at each budget
+(`fedsift rate-grid`, `fedsift calibrations`, `fedsift rate-report`). The attack results come from
+`fedsift attack-reads` and `fedsift analyze-attacks`, and the 2025 BRFSS results from `fedsift brfss2025 score` and
+`fedsift brfss2025 analyze`. [docs/reproduction.md](docs/reproduction.md) gives the full sequence with inputs, outputs
+and measured run times.
 
-## Repository structure
+## Tests
 
-```text
-src/fedsift/          algorithms, experiment modules, commands, figures, resources
-tests/               algorithm and experiment regression tests
-scripts/             test runner and artifact verification
-docs/                usage, datasets, experiments, reproduction, contribution
-artifacts/reference/ saved model results and benchmark comparison records
-artifacts/records/   recorded experiment identities and runtime contracts
-artifacts/runtime/   offline numerical runtime and dependency records
-.github/workflows/   automated regression tests
-pyproject.toml       package metadata, dependencies, command entry point
+```
+python -m pytest                       # the default suite
+python -m pytest -m slow               # the longer tests
+FEDSIFT_REAL_DATA_TESTS=1 python -m pytest -m real_data    # tests that read the packaged records
 ```
 
-Training, metrics, privacy accounting, and preprocessing are implemented within `fedsift`. Configurations, datasets, and plotting values are packaged in `src/fedsift/resources/`. Generated reports and figures are written to `results/` or the chosen output path.
+The tests run from the packaged files and from synthetic records with recorded expected values, including a
+known-answer test of the random streams. The 2025 BRFSS tests run on a synthetic SAS transport file built from the 2025 codebook.
+
+## Repository layout
+
+```
+src/fedsift/              the method, the evaluation protocol and the analysis
+  accounting/             zCDP budgets and PRV noise tables
+  data/                   dataset readers, record groups, consent draw, client partitions, SAS transport reader
+  resources/              the six dataset files, the Pima/Debrecen schedules and the evaluation design
+  cli.py                  the fedsift command
+src/uniformsift/          the Uniform Sift modules FedSift builds on (network model, clients, secure aggregation)
+scripts/                  planning, running, extraction and analysis scripts behind the fedsift command
+tests/                    the test suite
+docs/                     method map, reproduction guide, data description
+```
+
+## Citation
+
+Please cite this repository when you use the code; [CITATION.cff](CITATION.cff) holds the entry.
+
+> WOHAHIHA. FedSift: privacy-preserving federated learning for diabetes risk screening, version 2026.12.
+> https://github.com/wohahiha/FedSift
 
 ## License
 
-The source code uses the [MIT License](LICENSE). Dataset sources and their licenses are listed in the [dataset guide](docs/datasets.md). See [Contributing](docs/contributing.md) for naming conventions, project organization, and validation before submitting changes.
+The code is released under the MIT License ([LICENSE](LICENSE)). The datasets keep their own licences, listed in
+[NOTICE.md](NOTICE.md).

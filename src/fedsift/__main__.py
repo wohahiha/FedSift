@@ -1,4 +1,7 @@
-from .cli import main
+"""python -m fedsift: the fedsift command (fedsift.cli)."""
 
-if __name__ == "__main__":
-    main()
+import sys
+
+from fedsift.cli import main
+
+sys.exit(main())

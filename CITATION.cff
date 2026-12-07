@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "FedSift: privacy-preserving federated learning for diabetes risk screening"
+type: software
+license: MIT
+repository-code: "https://github.com/wohahiha/FedSift"
+version: "2026.12"
+date-released: "2026-12-07"
+authors:
+  - name: "WOHAHIHA"
+keywords:
+  - federated learning
+  - differential privacy
+  - diabetes risk screening
